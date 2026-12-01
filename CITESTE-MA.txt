@@ -1,0 +1,48 @@
+MANIVERSE.NAILS – SITE V1.2 / PROTOTIP FUNCTIONAL
+
+TEST PE BELL (WINDOWS)
+1. Extrage arhiva ZIP într-un folder. Ai nevoie de Python 3.10 sau mai nou.
+2. Dublu click pe START-WINDOWS.bat. Alege o parolă temporară pentru Maria.
+   Dacă pagina se deschide înainte să pornească serverul, reîncarcă pagina.
+3. Site: http://127.0.0.1:8000/ ; agenda: http://127.0.0.1:8000/admin
+4. Site-ul pornește în modul În curând. Verifică blocarea programărilor.
+   Intră în /admin, verifică previzualizarea privată și activează publicarea
+   doar pentru test local. Fă o rezervare de probă. Copiază linkul privat afișat.
+5. Deschide agenda, intră cu parola aleasă, confirmă rezervarea și verifică
+   starea din linkul clientei. Anulează și verifică eliberarea orei.
+6. Schimbă un preț, adaugă o fotografie și blochează un interval.
+7. Revino în modul În curând din agendă. Pentru oprire, închide consola. Datele locale rămân în maniverse.db.
+
+PUBLICARE ONLINE (Render sau alt hosting WSGI)
+- Creează un repository GitHub privat cu conținutul folderului, fără maniverse.db.
+- Creează o bază PostgreSQL persistentă și un serviciu web Python.
+- Build command: pip install -r requirements.txt
+- Start command: gunicorn --workers 1 --threads 4 --bind 0.0.0.0:$PORT app:app
+- Variabile de mediu: DATABASE_URL (conexiunea PostgreSQL), ADMIN_PASSWORD
+  (parolă lungă și unică), SECRET_KEY (cheie aleatoare persistentă, de minimum 32 caractere).
+- Verifică HTTPS, programări concurente, autentificare și salvarea fotografiilor
+  după restart. Nu folosi baza SQLite de pe un disc efemer în producție.
+- Înainte de deschiderea către public: stabilește politica de confidențialitate,
+  datele comerciale, durata de păstrare a datelor, backup, protecția anti-abuz
+  și limitele de încercări la autentificare; verifică prețurile și orarul cu Maria.
+- iPhone: Safari → Partajare → Adaugă pe ecranul principal (după publicarea HTTPS).
+  PWA are manifest și iconiță; testul pe iPhone fizic rămâne de făcut.
+
+STADIU
+- Programări salvate pe server, intervale de 30 min ocupate atomic pentru
+  întreaga durată a serviciului, anulare, confirmare manuală, agendă privată,
+  administrare servicii/prețuri/poze, telefon, WhatsApp și Instagram.
+- Fără fotografii reale: galerie cu locuri rezervate, pentru a evita asocierea
+  unor lucrări străine cu Maria. Prețurile, duratele și orarul 09:00–19:00 zilnic
+  sunt exemple, nu informații comerciale confirmate.
+- Confirmarea apare pe linkul privat al rezervării. Notificările automate prin
+  e-mail/SMS/WhatsApp NU sunt integrate. Agenda se actualizează la reîncărcare.
+- Testele locale au trecut cu SQLite; PostgreSQL, găzduirea, iPhone și încărcarea
+  publică nu au fost testate. Nu este încă un serviciu public de producție.
+
+V1.1: pictograme personalizate Telefon, WhatsApp și Instagram, în paleta Maniverse.
+Parola se stabilește la pornire locală sau prin ADMIN_PASSWORD pe hosting; nu se include în cod sau GitHub.
+
+V1.2: implicit În curând, fără prețuri sau galerie publică, rezervări blocate
+pe server. Maria poate edita în privat, previzualiza și publica prin confirmare
+explicită; poate închide ulterior rezervările. Rezervările existente rămân salvate.
